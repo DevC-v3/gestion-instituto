@@ -1,0 +1,89 @@
+/* Estilos generales */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.card {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: none;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background-color: #0d6efd;
+    color: white;
+    font-weight: bold;
+}
+
+.btn {
+    border-radius: 5px;
+}
+
+.table {
+    background-color: white;
+}
+
+.alert {
+    border-radius: 5px;
+}
+
+.list-group-item {
+    border-left: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.list-group-item:hover {
+    border-left-color: #0d6efd;
+    background-color: #f8f9fa;
+}
+
+.list-group-item.active {
+    border-left-color: #0d6efd;
+    background-color: #e7f1ff;
+    color: #0d6efd;
+}
+
+/* Dashboard */
+.dashboard-card {
+    transition: transform 0.2s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Forms */
+.form-label {
+    font-weight: 500;
+    color: #495057;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Tables */
+.table-responsive {
+    border-radius: 5px;
+}
+
+.table thead {
+    background-color: #e9ecef;
+}
+
+/* Badges */
+.badge {
+    padding: 0.4em 0.6em;
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+}
+

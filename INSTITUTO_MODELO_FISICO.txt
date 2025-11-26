@@ -1,0 +1,160 @@
+create database gestion_instituto;
+use gestion_instituto;
+
+-- tabla sede
+create table sede (
+  id_sede int auto_increment primary key,
+  nom_sed varchar(100) not null,
+  jef_sed varchar(100 )not null,
+  email_sed varchar(100)not null unique,
+  telf_sed varchar(20)not null
+);
+
+-- tabla programa
+create table programa (
+  id_prog int auto_increment primary key,
+  id_sede int not null,
+  nomb_prog varchar(100) not null,
+  durac_mes_prog int not null,
+  modalidad_prog varchar(50) not null,
+  hor_tot_prog int not null,
+  foreign key (id_sede) references sede(id_sede)
+);
+
+-- tabla aula
+create table aula (
+  id_aula int auto_increment primary key,
+  id_sede int not null,
+  nomb_aul varchar(50) not null,
+  piso_aul int not null,
+  capaci_aul int not null,
+  foreign key (id_sede) references sede(id_sede)
+);
+
+-- tabla profesor
+create table profesor (
+  id_prof int primary key auto_increment,
+  dni_prof varchar(100) not null unique,
+  nom_prof varchar(100) not null,
+  apel_prof varchar(100)not null,
+  nac_prof date null default null,
+  telef_prof varchar(100)not null,
+  direc_prof varchar(100)not null,
+  email_prof varchar(100)not null
+);
+
+-- tabla curso
+create table curso (
+  id_curso int auto_increment primary key,
+  cod_curs varchar(10)not null,
+  nom_curs varchar(100)not null,
+  credi_curs int not null,
+  hrs_pract_curs int
+);
+
+-- tabla profesor_curso
+create table profesor_curso (
+  id_prof_curso int auto_increment primary key,
+  id_prof int not null,
+  id_curso int not null,
+  semes_prof_curs varchar(20) not null,
+  foreign key (id_prof) references profesor(id_prof),
+  foreign key (id_curso) references curso(id_curso)
+);
+
+-- tabla horario
+create table horario (
+  id_horario int  auto_increment primary key,
+  dia_sem_hor varchar(50) null default null,
+  hra_ini_hor time not null,
+  hra_fin_hor time not null,
+  id_aula int not null,
+  profesor_curso_id_prof_curso int  not null,
+  foreign key (id_aula) references aula(id_aula),
+  foreign key (profesor_curso_id_prof_curso) references profesor_curso(id_prof_curso)
+);
+
+-- tabla estudiante
+create table estudiante (
+  id_estudiante int auto_increment primary key,
+  dni_est int not null unique,
+  nom_est varchar(100) not null,
+  ape_est varchar(100) not null,
+  nac_est date null default null,
+  direc_est varchar(100) not null,
+  email_est varchar(100) not null,
+  telf_est char(9) not null,
+  fech_ingr_est date not null,
+  id_prog int not null,
+  foreign key (id_prog) references programa(id_prog)
+);
+
+-- tabla matricula
+create table matricula (
+  id_matricula int auto_increment primary key,
+  id_curso int not null,
+  id_estudiante int not null,
+  fech_matr date not null,
+  obser_matr varchar(200) not null,
+  foreign key (id_curso) references curso(id_curso),
+  foreign key (id_estudiante) references estudiante(id_estudiante)
+);
+
+-- tabla factura
+create table factura (
+  id_factura varchar(20) primary key not null, 
+  id_matricula int not null,
+  fech_emis_fact date not null,
+  mont_fact decimal(10,2) not null,
+  val_fact decimal(10,2) not null,
+  estado_fact varchar(20) not null,
+  foreign key (id_matricula) references matricula(id_matricula)
+);
+
+-- tabla notas
+create table notas (
+  id_notas int  auto_increment primary key,
+  id_estudiante int not null,
+  id_curso int not null,
+  tipo_not varchar(50) null,
+  calif_not char(2) not null,
+  foreign key (id_estudiante) references estudiante(id_estudiante),
+  foreign key (id_curso) references curso(id_curso)
+);
+
+-- tabla asistencia
+create table asistencia (
+  id_asistencia int auto_increment primary key,
+  fech_asist date not null,
+  profesor_curso_id_prof_curso int not null,
+  foreign key (profesor_curso_id_prof_curso) references profesor_curso(id_prof_curso)
+);
+
+-- tabla detalle_asistencia
+create table detalle_asistencia (
+  id_detalle_asistencia int auto_increment primary key,
+  fech_asist date not null,
+  obser_det_asist varchar(200) not null,
+  id_asistencia int not null,
+  id_estudiante int not null,
+  foreign key (id_asistencia) references asistencia(id_asistencia),
+  foreign key (id_estudiante) references estudiante(id_estudiante)
+);
+
+-- tabla beca
+create table beca (
+  id_beca int auto_increment primary key,
+  nom_bec varchar(100) null default null,
+  tipo_bec varchar(45) not null,
+  mont_max_bec decimal(10,2) not null,
+  reqs varchar(100) not null
+);
+
+-- tabla beca_estudiante
+create table beca_estudiante (
+  id_beca_estudiante int auto_increment primary key,
+  estudiante_id_estudiante int not null,
+  beca_id_beca int not null,
+  foreign key (estudiante_id_estudiante) references estudiante(id_estudiante),
+  foreign key (beca_id_beca) references beca(id_beca)
+);
